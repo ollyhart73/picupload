@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bild einreichen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect width="28" height="28" rx="8" fill="#e63946"/>
+          <path d="M6 20l5-6 4 5 3-3.5 4 4.5H6z" fill="#fff"/>
+          <circle cx="19" cy="10" r="2.5" fill="#fff"/>
+        </svg>
+        <span>PicUpload</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero">
+      <h1 class="hero-title">Ihr Bild<br>für uns.</h1>
+      <p class="hero-sub">Reichen Sie Fotos direkt ein – einfach, sicher und schnell.</p>
+    </section>
+
+    <div class="card-wrapper">
+      <form id="uploadForm" novalidate>
+
+        <!-- Step 1: Personal info -->
+        <fieldset class="card">
+          <legend class="card-legend">
+            <span class="legend-num">01</span>Ihre Angaben
+          </legend>
+
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="name">Vollständiger Name <span class="req">*</span></label>
+              <input type="text" id="name" name="name" placeholder="Max Mustermann" autocomplete="name" />
+              <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="field">
+              <label for="email">E-Mail-Adresse <span class="req">*</span></label>
+              <input type="email" id="email" name="email" placeholder="max@beispiel.de" autocomplete="email" />
+              <span class="field-error" id="emailError"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="description">Bildbeschreibung <span class="req">*</span></label>
+            <textarea id="description" name="description" rows="4"
+              placeholder="Wann und wo wurde das Bild aufgenommen? Was ist zu sehen?"></textarea>
+            <span class="field-hint" id="charCount">0 / 1000 Zeichen</span>
+            <span class="field-error" id="descriptionError"></span>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Upload -->
+        <fieldset class="card">
+          <legend class="card-legend">
+            <span class="legend-num">02</span>Bild hochladen
+          </legend>
+
+          <div class="drop-zone" id="dropZone" tabindex="0" role="button"
+               aria-label="Dateien hier ablegen oder klicken zum Auswählen">
+            <input type="file" id="fileInput" name="images" accept="image/*" multiple hidden />
+            <div class="drop-icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="23" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M24 31V17M24 17l-5 5M24 17l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14 35h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="drop-label">Bilder hier ablegen</p>
+            <p class="drop-sub">oder <span class="drop-link">Dateien auswählen</span></p>
+            <p class="drop-hint">JPEG, PNG, WebP, GIF, TIFF &mdash; max. 20 MB pro Datei &mdash; bis zu 10 Bilder</p>
+          </div>
+          <span class="field-error" id="fileError"></span>
+
+          <div class="preview-grid" id="previewGrid" hidden></div>
+        </fieldset>
+
+        <!-- Step 3: Rights -->
+        <fieldset class="card">
+          <legend class="card-legend">
+            <span class="legend-num">03</span>Rechteabtretung
+          </legend>
+
+          <label class="checkbox-label" id="rightsLabel">
+            <input type="checkbox" id="rights" name="rights" />
+            <span class="checkbox-box" aria-hidden="true"></span>
+            <span class="checkbox-text">
+              Ich bestätige, dass ich der Urheber dieses Bildes bin und alle
+              notwendigen Rechte daran besitze. Ich trete dem Verlag hiermit
+              unwiderruflich und unentgeltlich das einfache Nutzungsrecht zur
+              Veröffentlichung in allen Medien ab.
+            </span>
+          </label>
+          <span class="field-error" id="rightsError"></span>
+        </fieldset>
+
+        <!-- Submit -->
+        <div class="submit-row">
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Bild einreichen</span>
+            <span class="btn-spinner" hidden aria-hidden="true"></span>
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <!-- Success overlay -->
+  <div class="overlay" id="successOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+    <div class="overlay-card">
+      <div class="overlay-icon success-icon" aria-hidden="true">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="27" stroke="#2a9d8f" stroke-width="2"/>
+          <path d="M16 28l8 8 16-16" stroke="#2a9d8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <h2 id="overlayTitle" class="overlay-title">Vielen Dank!</h2>
+      <p class="overlay-text">
+        Ihre Einsendung ist bei uns eingegangen. Sie erhalten in Kürze eine
+        Bestätigung an Ihre E-Mail-Adresse.
+      </p>
+      <button class="btn-secondary" id="resetBtn">Weiteres Bild einreichen</button>
+    </div>
+  </div>
+
+  <!-- Error toast -->
+  <div class="toast" id="errorToast" role="alert" aria-live="assertive"></div>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="currentYear"></span> PicUpload. Alle Rechte vorbehalten.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
